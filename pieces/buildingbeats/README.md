@@ -1,4 +1,4 @@
-# DJ table
+# Building Beats (DJ table)
 
 Raspberry Pi sampler (pygame -> PulseAudio -> JamesDSP sink -> headphone jack -> amp) with
 reed-switch pads and genre buttons, plus an ESP32 running MattLED for the lights.
@@ -19,12 +19,11 @@ mode changes and flashing. Pi and ESP32 already share a ground.
 
 ## Layout
 
-- `pi/`: the Pi sampler script (`dj-table-v25.py`) and its service files
+- Pi code (`dj-table-v26.py`, `djtable-uart-audio.service`) is maintained separately, not in this repo
 - `piece.conf`: build env, device name and flash size for `tools/flash.sh`
-- `firmware/`: staged images (created by `tools/flash.sh --piece djtable --stage`)
+- `firmware/`: staged images (created by `tools/flash.sh --piece buildingbeats --stage`)
 
 ## Still open
 
-- Pi model and ESP32 board (WROOM vs WROVER decides the UART2 RX pin)
-- `pi/dj-table-v25.py` not yet copied into the repo
+- ESP32 board: ESP32-WROOM-32, 4 MB (identified 2026-12-15). Pi TX is wired to RX2 (GPIO 16); the LEDs must use another pin (not WLED's default GPIO 16)
 - Bench test of the link (tone, sample and error counts) before the full build

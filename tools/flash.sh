@@ -143,10 +143,9 @@ if [ "$MODE" = ota ]; then
   [ -n "$NAME" ] || die "$TARGET did not answer as a WLED device"
   echo "  name=$NAME  mac=$MAC  version=$VER"
   # Guard: several stock WLED devices may share this network and must not be overwritten.
+  # A hard stop, not a prompt: -y answers prompts, so a prompt here could be skipped by accident.
   if [ "$NAME" != "$EXPECT_NAME" ]; then
-    warn "Device is named '$NAME', expected '$EXPECT_NAME'."
-    warn "Set MATTLED_NAME to override if this is deliberate."
-    confirm "Flash '$NAME' anyway?"
+    die "Refusing: $TARGET is named '$NAME', but piece '$PIECE' expects '$EXPECT_NAME'. Set MATTLED_NAME='$NAME' to override if this is deliberate."
   fi
   confirm "Push $(basename "$FW") to $NAME at $TARGET?"
   # Posted to WLED's own HTTP update endpoint rather than shelling out to `pio run -t upload`,

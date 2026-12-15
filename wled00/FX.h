@@ -397,7 +397,8 @@ extern float srDbgBpmMean;
 #define FX_MODE_2DDNA_SR               227 // sound reactive copy of FX_MODE_2DDNA
 #define FX_MODE_2DLISSAJOUS_SR         228 // sound reactive copy of FX_MODE_2DLISSAJOUS
 #define FX_MODE_TWINKLEUP_SR           229 // sound reactive copy of FX_MODE_TWINKLEUP
-#define MODE_COUNT                     230
+#define FX_MODE_BUILDINGBEATS          230 // MattLED: Building Beats (DJ table), kick pulses one beat per half-side
+#define MODE_COUNT                     231
 
 
 #define TRANSITION_FADE            0x00  // universal
