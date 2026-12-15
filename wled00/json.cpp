@@ -783,6 +783,43 @@ void serializeInfo(JsonObject root)
   root[F("ws")] = -1;
   #endif
 
+  // SR audio front-end diagnostics: lets the tone/vol/flux descriptors and their auto-range peaks
+  // be watched live on the device (browse to /json/info) while tuning the sound reactive effects
+  {
+    JsonObject sr = root.createNestedObject(F("sr"));
+    sr[F("tone")]     = srDbgTone;
+    sr[F("vol")]      = srDbgVol;
+    sr[F("flux")]     = srDbgFlux;
+    sr[F("volRaw")]   = srDbgVolRaw;
+    sr[F("volPeak")]  = srDbgVolPeak;
+    sr[F("fluxPeak")] = srDbgFluxPeak;
+    sr[F("toneRaw")]  = srDbgToneRaw;
+    sr[F("toneMean")] = srDbgToneMean;
+    sr[F("toneDev")]  = srDbgToneDev;
+    sr[F("inten")]    = srDbgIntensity;
+    sr[F("vIdx")]     = srDbgVIdx;
+    sr[F("fIdx")]     = srDbgFIdx;
+    sr[F("oIdx")]     = srDbgOIdx;
+    sr[F("bpm")]      = srDbgBpm;
+    sr[F("bpmConf")]  = srDbgBpmConf;
+    sr[F("briIdx")]   = srDbgBriIdx;
+    sr[F("iLo")]      = srDbgILo;
+    sr[F("iHi")]      = srDbgIHi;
+    sr[F("iExp")]     = srDbgIExp;
+    sr[F("iMed")]     = srDbgIMed;
+    sr[F("puls")]     = srDbgPulses;
+    sr[F("pRate")]    = srDbgPRate;
+    sr[F("onset")]    = srDbgOnset;
+    sr[F("onThr")]    = srDbgOnsetThr;
+    sr[F("bpmUse")]   = srDbgBpmUse;
+    sr[F("cycS")]     = srDbgCycS;
+    sr[F("strand")]   = srDbgStrands;
+    sr[F("blur")]     = srDbgBlur;
+    sr[F("palR")]     = srDbgPalRate;
+    sr[F("dens")]     = srDbgDens;
+    sr[F("accent")]   = srDbgAccent;
+    sr[F("bpmMean")]  = srDbgBpmMean;
+  }
   root[F("fxcount")] = strip.getModeCount();
   root[F("palcount")] = getPaletteCount();
   root[F("cpalcount")] = customPalettes.size();   // number of user custom palettes (includes gray placeholders)

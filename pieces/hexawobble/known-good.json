@@ -1,0 +1,50 @@
+{
+ "on": true,
+ "bri": 255,
+ "seg": [
+  {
+   "id": 0,
+   "start": 0,
+   "stop": 29,
+   "startY": 0,
+   "stopY": 36,
+   "grp": 1,
+   "spc": 0,
+   "of": 0,
+   "mi": true,
+   "m12": 0,
+   "rev": true,
+   "rY": true,
+   "mY": true,
+   "tp": false,
+   "sx": 128,
+   "ix": 128,
+   "o1": false,
+   "o2": false,
+   "o3": false,
+   "pal": 4,
+   "col": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     255,
+     180,
+     108
+    ],
+    [
+     162,
+     0,
+     255
+    ]
+   ],
+   "sel": true,
+   "fx": 220,
+   "c1": 255,
+   "c2": 255,
+   "c3": 16
+  }
+ ]
+}

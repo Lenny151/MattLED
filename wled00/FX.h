@@ -372,7 +372,32 @@ extern byte realtimeMode;           // used in getMappedPixelIndex()
 #define FX_MODE_PARTICLEGALAXY         217
 #define FX_MODE_COLORCLOUDS            218
 #define FX_MODE_SLOW_TRANSITION        219
-#define MODE_COUNT                     220
+// SR audio front-end diagnostics, published at /json/info (defined in FX.cpp)
+extern float srDbgTone, srDbgVol, srDbgFlux, srDbgVolPeak, srDbgFluxPeak, srDbgVolRaw;
+extern float srDbgToneRaw, srDbgToneMean, srDbgToneDev;
+extern float srDbgIntensity, srDbgVIdx, srDbgFIdx, srDbgOIdx;
+extern float srDbgBpm, srDbgBpmConf, srDbgBriIdx;
+extern float srDbgILo, srDbgIHi, srDbgIExp, srDbgIMed;
+extern float srDbgPulses, srDbgPRate;
+extern float srDbgOnset, srDbgOnsetThr;
+extern float srDbgBpmUse, srDbgCycS;
+extern float srDbgStrands;
+extern float srDbgBlur, srDbgPalRate;
+extern float srDbgDens;
+extern float srDbgAccent;
+extern float srDbgBpmMean;
+
+#define FX_MODE_2DCOLOREDBURSTS_SR     220 // sound reactive copy of FX_MODE_2DCOLOREDBURSTS
+#define FX_MODE_2DFRIZZLES_SR          221 // sound reactive copy of FX_MODE_2DFRIZZLES
+#define FX_MODE_2DHIPHOTIC_SR          222 // sound reactive copy of FX_MODE_2DHIPHOTIC
+#define FX_MODE_2DHIPHOTIC_SR2         223 // second sound reactive variant, for A/B against 222
+#define FX_MODE_2DOCTOPUS_SR           224 // sound reactive copy of FX_MODE_2DOCTOPUS
+#define FX_MODE_2DOCTOPUS_SR2          225 // second sound reactive variant, for A/B against 224
+#define FX_MODE_2DOCTOPUS_SR3          226 // third variant: the whole clock runs in musical time
+#define FX_MODE_2DDNA_SR               227 // sound reactive copy of FX_MODE_2DDNA
+#define FX_MODE_2DLISSAJOUS_SR         228 // sound reactive copy of FX_MODE_2DLISSAJOUS
+#define FX_MODE_TWINKLEUP_SR           229 // sound reactive copy of FX_MODE_TWINKLEUP
+#define MODE_COUNT                     230
 
 
 #define TRANSITION_FADE            0x00  // universal
